@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ru.snake.gui.guicontrollers.TimeoutPopupController"
+            style="-fx-background-color: rgba(10,15,61,0.9);
+                   -fx-border-color: #a200ff;
+                   -fx-border-radius: 20;
+                   -fx-background-radius: 20;
+                   -fx-padding: 40 60 40 60;
+                   -fx-effect: dropshadow(gaussian, #a200ff, 25, 0.8, 0, 0);">
+
+    <children>
+        <VBox alignment="CENTER" spacing="20" AnchorPane.leftAnchor="0"
+              AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0">
+
+            <Label fx:id="messageLabel"
+                   text="Timeout"
+                   style="-fx-font-family: 'Rajdhani';
+                          -fx-font-size: 28px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #00fff7;"/>
+
+            <Button fx:id="okButton"
+                    text="OK"
+                    styleClass="menu-button"/>
+        </VBox>
+    </children>
+
+</AnchorPane>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ru.snake.gui.guicontrollers.GameFieldController"
+            style="-fx-background-color: #020227;">
+
+    <ru.snake.gui.components.ResizableCanvas fx:id="gameCanvas">
+        <AnchorPane.topAnchor>20.0</AnchorPane.topAnchor>
+        <AnchorPane.bottomAnchor>20.0</AnchorPane.bottomAnchor>
+        <AnchorPane.leftAnchor>20.0</AnchorPane.leftAnchor>
+        <AnchorPane.rightAnchor>20.0</AnchorPane.rightAnchor>
+    </ru.snake.gui.components.ResizableCanvas>
+
+    <Button fx:id="exitButton" text="Выйти" styleClass="menu-button">
+        <AnchorPane.topAnchor>10.0</AnchorPane.topAnchor>
+        <AnchorPane.leftAnchor>10.0</AnchorPane.leftAnchor>
+    </Button>
+
+    <VBox fx:id="leaderboardBox" spacing="3"
+          style="-fx-background-color: rgba(0,0,0,0.4); -fx-padding: 10;">
+        <AnchorPane.topAnchor>10.0</AnchorPane.topAnchor>
+        <AnchorPane.rightAnchor>10.0</AnchorPane.rightAnchor>
+    </VBox>
+</AnchorPane>

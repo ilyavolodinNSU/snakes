@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.CheckBox?>
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="ru.snake.gui.guicontrollers.JoinGameController"
+           style="-fx-background-color: #020227;" prefWidth="800" prefHeight="600">
+
+    <VBox alignment="CENTER" spacing="30">
+
+        <javafx.scene.text.Text text="СПИСОК ИГР"
+                                style="-fx-font-size: 48px;
+                     -fx-font-family: 'Orbitron';
+                     -fx-fill: #00fff7;
+                     -fx-effect: dropshadow(gaussian, #6000ff, 24, 0.3, 0, 0);" />
+
+        <TextField fx:id="nicknameField" promptText="Введите ник"
+                   styleClass="nickname-field"
+                   prefHeight="40">
+            <VBox.margin>
+                <Insets right="40" left="40"/>
+            </VBox.margin>
+        </TextField>
+
+
+        <StackPane style="-fx-background-color: rgba(10,15,61,0.5);
+                  -fx-border-color: #6000ff;
+                  -fx-border-radius: 25;
+                  -fx-background-radius: 25;
+                  -fx-effect: dropshadow(gaussian, #a200ff, 20, 0.5, 0, 0);"
+                   prefWidth="600" prefHeight="400">
+            <VBox.margin>
+                <Insets right="40" left="40"/>
+            </VBox.margin>
+
+            <ScrollPane fitToWidth="true" fitToHeight="true"
+                        style="-fx-background: transparent; -fx-background-color: transparent;"
+                        hbarPolicy="NEVER">
+
+                <VBox fx:id="gamesList" spacing="15" alignment="TOP_CENTER">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                </VBox>
+            </ScrollPane>
+        </StackPane>
+
+        <HBox spacing="20" alignment="CENTER">
+            <Button fx:id="btnBack" text="НАЗАД"
+                    styleClass="menu-button-2"
+                    prefWidth="200" prefHeight="50"/>
+
+            <CheckBox fx:id="watchCheckBox" text="СМОТРЕТЬ"
+                      styleClass="watch-check"
+                      prefWidth="200" prefHeight="50"/>
+        </HBox>
+
+
+    </VBox>
+</StackPane>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Text?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="ru.snake.gui.guicontrollers.CreateGameController"
+           prefWidth="800" prefHeight="600"
+           style="-fx-background-color: #020227;">
+
+    <VBox spacing="25" alignment="CENTER">
+
+        <Text text="СОЗДАТЬ ИГРУ"
+              style="-fx-font-size: 48px;
+                     -fx-font-family: 'Orbitron';
+                     -fx-fill: #00fff7;
+                     -fx-effect: dropshadow(gaussian, #6000ff, 24, 0.3, 0, 0);" />
+
+        <HBox spacing="40" alignment="CENTER">
+
+            <VBox spacing="15" alignment="CENTER" maxWidth="300">
+
+                <Text text="Ваш ник:"
+                      style="-fx-font-size: 20px; -fx-fill: #00fff7;" />
+
+                <TextField fx:id="nicknameField"
+                           promptText="Введите ник"
+                           maxWidth="250" prefWidth="250" prefHeight="40"
+                           style="-fx-font-size: 16px;
+                                  -fx-background-radius: 10;
+                                  -fx-border-radius: 10;
+                                  -fx-background-color: #0a0f3d;
+                                  -fx-text-fill: #00fff7;" />
+
+                <Text text="Название игры:"
+                      style="-fx-font-size: 20px; -fx-fill: #00fff7;" />
+
+                <TextField fx:id="gameNameField"
+                           promptText="Введите название"
+                           maxWidth="250" prefWidth="250" prefHeight="40"
+                           style="-fx-font-size: 16px;
+                                  -fx-background-radius: 10;
+                                  -fx-border-radius: 10;
+                                  -fx-background-color: #0a0f3d;
+                                  -fx-text-fill: #00fff7;" />
+
+            </VBox>
+
+            <VBox spacing="15" alignment="CENTER" maxWidth="300">
+
+                <Text text="Количество еды:"
+                      style="-fx-font-size: 20px; -fx-fill: #00fff7;" />
+
+                <ComboBox fx:id="foodCountCombo"
+                          maxWidth="250" prefWidth="250" prefHeight="40"
+                          styleClass="combo-box">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="1" />
+                            <String fx:value="3" />
+                            <String fx:value="5" />
+                            <String fx:value="10" />
+                            <String fx:value="15" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Text text="Время между ходами (мс):"
+                      style="-fx-font-size: 20px; -fx-fill: #00fff7;" />
+
+                <ComboBox fx:id="stepDelayCombo"
+                          maxWidth="250" prefWidth="250" prefHeight="40"
+                          styleClass="combo-box">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="50" />
+                            <String fx:value="100" />
+                            <String fx:value="200" />
+                            <String fx:value="300" />
+                            <String fx:value="500" />
+                            <String fx:value="1000" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+            </VBox>
+
+        </HBox>
+
+        <VBox spacing="10" alignment="CENTER">
+
+            <Text text="Размер поля:"
+                  style="-fx-font-size: 20px; -fx-fill: #00fff7;" />
+
+            <ComboBox fx:id="fieldSizeCombo"
+                      maxWidth="300" prefWidth="300" prefHeight="40"
+                      styleClass="combo-box">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="10x10" />
+                        <String fx:value="15x15" />
+                        <String fx:value="20x20" />
+                        <String fx:value="25x25" />
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+        </VBox>
+
+        <VBox spacing="15" alignment="CENTER">
+
+            <Button fx:id="btnStartGame" text="СОЗДАТЬ"
+                    prefWidth="300" prefHeight="50"
+                    styleClass="menu-button" />
+
+            <Button fx:id="btnBack" text="НАЗАД"
+                    prefWidth="300" prefHeight="50"
+                    styleClass="menu-button-2" />
+
+        </VBox>
+
+    </VBox>
+</StackPane>
