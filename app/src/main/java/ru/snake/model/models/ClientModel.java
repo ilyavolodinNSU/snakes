@@ -122,7 +122,9 @@ public class ClientModel implements Observable {
         selfId = id;
     }
 
-
+    public long getSelfId() {
+        return selfId;
+    }
 
 
     public void setState(UnpackedMessage state) {
@@ -157,7 +159,8 @@ public class ClientModel implements Observable {
                 .setWidth(game.getWidth())
                 .setHeight(game.getHeight())
                 .build());
-        game = null;
+        // Не очищаем игру, чтобы зомби-змейка продолжала отображаться
+        // game = null; // Закомментировано
     }
 
     public void exitGameOnTimeout() {

@@ -131,9 +131,23 @@ public class MainController {
     }
 
     public synchronized void exitGame() {
+        // Получаем ID текущего игрока
+        if (clientModel != null && clientModel.getPlayers() != null) {
+            for (Player player : clientModel.getPlayers()) {
+                if (player.getId() == clientModel.getSelfId()) {
+                    // Превращаем змейку игрока в зомби на сервере
+                    serverModel.makePlayerZombie(player.getId());
+                    break;
+                }
+            }
+        }
+        
         MainController.getInstance().networkController.exitGame();
-        clientModel.exitGame();
-        serverModel.exitGame();
+        if (clientModel != null) {
+            clientModel.exitGame();
+        }
+        // Не останавливаем серверную модель полностью, только делаем зомби
+        // serverModel.exitGame(); // Закомментировано, чтобы змейка не умирала
     }
 
     public synchronized void exitGameOnTimeout() {
@@ -153,6 +167,8 @@ public class MainController {
         networkController.takeOverControl(networkController.getClientListFromClientManager(), socket);
     }
 
-
-
+    // Новый метод для получения ID клиента
+    public long getSelfId() {
+        return clientModel != null ? clientModel.getSelfId() : -1;
+    }
 }

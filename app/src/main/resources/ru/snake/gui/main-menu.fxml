@@ -24,9 +24,6 @@
     <Button fx:id="btnJoin" text="ПОДКЛЮЧИТЬСЯ К ИГРЕ"
             styleClass="menu-button" prefWidth="300" prefHeight="50" />
 
-    <Button fx:id="btnSettings" text="НАСТРОЙКИ"
-            styleClass="menu-button-2" prefWidth="300" prefHeight="50" />
-
     <Button fx:id="btnExit" text="ВЫХОД"
             styleClass="menu-button-2" prefWidth="300" prefHeight="50" />
   </VBox>

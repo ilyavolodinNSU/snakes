@@ -192,12 +192,8 @@ public class Field {
                     for (SnakeHead h : heads) {
                         cell.remove(h);
                         players.removeIf(p -> p.getSnakeHead() != null && p.getSnakeHead().getPlayerId() == h.getPlayerId());
-                        SnakeSegment temp = h;
-                        temp = temp.getNextTail();
-                        while (temp != null) {
-                            foodList.add(createFood(temp.getX(), temp.getY()));
-                            temp = temp.getNextTail();
-                        }
+                        // Удаляем все сегменты змейки из поля и с шансом 50% создаем еду
+                        removeSnakeAndCreateFood(h, foodList);
                     }
                 }
             }
@@ -205,9 +201,27 @@ public class Field {
         return foodList;
     }
 
+    /**
+     * Удаляет змейку из поля и с 50% шансом создает еду на месте каждого сегмента
+     */
+    private void removeSnakeAndCreateFood(SnakeHead head, List<Food> foodList) {
+        SnakeSegment current = head;
+        while (current != null) {
+            // Удаляем текущий сегмент из клетки (если еще не удален)
+            List<BaseEntity> cell = field.get(current.getX()).get(current.getY());
+            cell.remove(current);
+            
+            // С 50% шансом создаем еду на этом месте
+            if (Math.random() < 0.5) {
+                foodList.add(createFood(current.getX(), current.getY()));
+            }
+            
+            // Переходим к следующему сегменту
+            current = current.getNextTail();
+        }
+    }
+
     public void setFood(Food food) {
-
         field.get(food.getX()).get(food.getY()).add(food);
-
     }
 }

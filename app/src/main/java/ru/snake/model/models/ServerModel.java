@@ -58,7 +58,9 @@ public class ServerModel {
 
     public void stopGame() {
         players.clear();
-        getFoodList().clear();
+        if (game != null) {
+            game.getFoodList().clear();
+        }
         game = null;
         this.foodCount = -1;
         this.stateDelay = 1000;
@@ -152,6 +154,10 @@ public class ServerModel {
     }
 
     public void exitGame() {
-        game = null;
+        // Не очищаем игру полностью, только делаем зомби всех игроков
+        for (Player player : players) {
+            makePlayerZombie(player.getId());
+        }
+        // Игра продолжается, зомби-змейки остаются на поле
     }
 }
