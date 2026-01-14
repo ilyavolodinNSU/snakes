@@ -334,7 +334,6 @@ public class ClientManager implements Runnable {
     }
 
 
-
     private void handleIncomingMessage(SnakesProto.GameMessage message, InetAddress address, int port) {
         System.out.println(masterAddress + ":" + masterPort);
         long seq = message.getMsgSeq();
@@ -347,7 +346,8 @@ public class ClientManager implements Runnable {
                         if (pm.msg.hasJoin()) {
                             masterAddress = pm.address;
                             masterPort = pm.port;
-                            clientId = message.getReceiverId();
+                            clientId = message.getReceiverId(); // <-- Вот это ID, который присваивается на сервере
+                            MainController.getInstance().setId(clientId); // <-- Передаем его в клиентскую модель
                         }
                         iterator.remove();
                     }

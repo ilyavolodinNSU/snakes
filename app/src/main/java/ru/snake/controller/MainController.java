@@ -82,7 +82,6 @@ public class MainController {
 
     public synchronized boolean createPlayer(long id, String name, InetAddress address, int port, SnakesProto.NodeRole role) {
         return serverModel.createPlayer(id, name, address, port, role);
-
     }
 
     public synchronized void moveUp() {
@@ -132,22 +131,16 @@ public class MainController {
 
     public synchronized void exitGame() {
         // Получаем ID текущего игрока
-        if (clientModel != null && clientModel.getPlayers() != null) {
-            for (Player player : clientModel.getPlayers()) {
-                if (player.getId() == clientModel.getSelfId()) {
-                    // Превращаем змейку игрока в зомби на сервере
-                    serverModel.makePlayerZombie(player.getId());
-                    break;
-                }
-            }
+        if (clientModel != null) {
+            long selfId = clientModel.getSelfId();
+            // Превращаем змейку игрока в зомби на сервере
+            serverModel.makePlayerZombie(selfId);
         }
         
         MainController.getInstance().networkController.exitGame();
         if (clientModel != null) {
             clientModel.exitGame();
         }
-        // Не останавливаем серверную модель полностью, только делаем зомби
-        // serverModel.exitGame(); // Закомментировано, чтобы змейка не умирала
     }
 
     public synchronized void exitGameOnTimeout() {
@@ -167,7 +160,7 @@ public class MainController {
         networkController.takeOverControl(networkController.getClientListFromClientManager(), socket);
     }
 
-    // Новый метод для получения ID клиента
+    // Метод для получения ID текущего игрока
     public long getSelfId() {
         return clientModel != null ? clientModel.getSelfId() : -1;
     }
